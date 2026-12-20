@@ -1,47 +1,69 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Projects - Victor Owino</title>
-    <link rel="stylesheet" href="css/projects.css" id="page-css">
-</head>
-<body>
-    <nav>
-        <a href="index.html">Home</a>
-        <a href="about.html">About</a>
-        <a href="projects.html">Projects</a>
-        <a href="skills.html">Skills</a>
-        <a href="contact.html">Contact</a>
-    </nav>
+    <meta name="description" content="Projects by Victor Owino, loaded live from GitHub." />
+    <meta name="theme-color" content="#2330e8" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&family=Newsreader:opsz,wght@6..72,400..600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/projects.css" id="page-css" />
+  </head>
+  <body data-github-user="AudoWrld">
+    <header class="site-header">
+      <nav class="site-nav" aria-label="Main">
+        <a class="wordmark" href="index.html">Victor Owino</a>
+        <div class="nav-links">
+          <a href="index.html">Home</a>
+          <a href="about.html">About</a>
+          <a href="projects.html" aria-current="page">Projects</a>
+          <a href="skills.html">Skills</a>
+          <a href="contact.html">Contact</a>
+        </div>
+      </nav>
+    </header>
 
     <main>
-        <section id="projects">
-            <h1>Projects</h1>
+      <section class="page-head">
+        <div class="wrap">
+          <h1 class="page-title">Projects</h1>
+          <p class="page-intro">
+            Everything below is loaded live from my GitHub account, with the
+            most starred and most recently updated projects first.
+          </p>
+        </div>
+      </section>
 
-            <article>
-                <img src="assets/images/project-1.jpg" alt="Screenshot of Project One">
-                <h2>Project One</h2>
-                <p>What it does and what you built it with.</p>
-                <a href="https://github.com/your-username/project-one">Source code</a>
-                <a href="https://example.com">Live demo</a>
-            </article>
-
-            <article>
-                <img src="assets/images/project-2.jpg" alt="Screenshot of Project Two">
-                <h2>Project Two</h2>
-                <p>What it does and what you built it with.</p>
-                <a href="https://github.com/your-username/project-two">Source code</a>
-            </article>
-        </section>
+      <section class="section">
+        <div class="wrap">
+          <p id="status" role="status">Loading projects from GitHub...</p>
+          <ul class="project-list" id="project-list"></ul>
+          <p class="projects-more">
+            <a href="https://github.com/AudoWrld" data-github-link
+              >See everything on GitHub</a
+            >
+          </p>
+        </div>
+      </section>
     </main>
 
-    <footer>
-        <p>&copy; 2026 Victor Owino</p>
-        <a href="https://github.com/AudoWrld">GitHub</a>
-        <a href="mailto:owinovictor933@email.com">Email</a>
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <p>&copy; <span id="year">2026</span> Victor Owino</p>
+        <div class="footer-links">
+          <a href="https://github.com/AudoWrld" data-github-link>GitHub</a>
+          <a href="https://www.linkedin.com/in/victorowino">LinkedIn</a>
+          <a href="https://twitter.com/AudoWrld">X</a>
+          <a href="https://www.instagram.com/wrldaudo">Instagram</a>
+        </div>
+      </div>
     </footer>
 
     <script src="js/app.js"></script>
-</body>
+  </body>
 </html>
