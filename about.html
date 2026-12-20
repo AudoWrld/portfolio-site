@@ -1,36 +1,120 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>About - Victor Owino</title>
-    <link rel="stylesheet" href="css/about.css" id="page-css">
-</head>
-<body>
-    <nav>
-        <a href="index.html">Home</a>
-        <a href="about.html">About</a>
-        <a href="projects.html">Projects</a>
-        <a href="skills.html">Skills</a>
-        <a href="contact.html">Contact</a>
-    </nav>
+    <meta name="description" content="About Victor Owino, a web developer and designer in Nairobi, Kenya who also installs software and repairs laptops." />
+    <meta name="theme-color" content="#2330e8" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&family=Newsreader:opsz,wght@6..72,400..600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/about.css" id="page-css" />
+  </head>
+  <body data-github-user="AudoWrld">
+    <header class="site-header">
+      <nav class="site-nav" aria-label="Main">
+        <a class="wordmark" href="index.html">Victor Owino</a>
+        <div class="nav-links">
+          <a href="index.html">Home</a>
+          <a href="about.html" aria-current="page">About</a>
+          <a href="projects.html">Projects</a>
+          <a href="skills.html">Skills</a>
+          <a href="contact.html">Contact</a>
+        </div>
+      </nav>
+    </header>
 
     <main>
-        <section id="about">
-            <h1>About me</h1>
-            <img src="assets/images/profile.jpg" alt="Photo of Victor Owino">
-            <p>A short paragraph about who you are and what you do.</p>
-            <p>A second paragraph about your background, interests, or what you're looking for.</p>
-            <a href="assets/resume.pdf" download>Download resume</a>
-        </section>
+      <section class="page-head">
+        <div class="wrap">
+          <h1 class="page-title">About</h1>
+          <p class="page-intro">
+            I am Victor Owino, a web developer and designer based in Nairobi,
+            Kenya.
+          </p>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="wrap about-grid">
+          <div class="about-text">
+            <p>
+              I build websites and web apps, from the first layout to the
+              finished, working code. Most of my work is in Python with Django
+              and Flask, alongside HTML, CSS and JavaScript, and I make mobile
+              apps in Dart.
+            </p>
+            <p>
+              Alongside development I install software and repair laptops, so I
+              am just as comfortable fixing a machine that will not start as I
+              am building something new on it.
+            </p>
+            <p>
+              My projects on GitHub include a weather app, a house hunting site
+              for JOOUST students, a campus interaction project and a
+              demonstration of end-to-end message encryption with PGP.
+            </p>
+            <p class="about-tagline">Always on my coding table.</p>
+          </div>
+
+          <aside class="about-facts" aria-label="At a glance">
+            <h2>At a glance</h2>
+            <dl>
+              <div>
+                <dt>Based in</dt>
+                <dd>Nairobi, Kenya</dd>
+              </div>
+              <div>
+                <dt>Work</dt>
+                <dd>
+                  Web development and design, software installation, laptop
+                  repair
+                </dd>
+              </div>
+              <div>
+                <dt>Main tools</dt>
+                <dd>Python, Django, Flask, HTML, CSS, JavaScript, Dart</dd>
+              </div>
+              <div>
+                <dt>Code</dt>
+                <dd>
+                  <a href="https://github.com/AudoWrld" data-github-link
+                    >github.com/AudoWrld</a
+                  >
+                </dd>
+              </div>
+            </dl>
+          </aside>
+        </div>
+      </section>
+
+      <section class="section band">
+        <div class="wrap">
+          <h2>Work with me</h2>
+          <p>
+            Have a website to build, software to set up or a laptop that needs
+            fixing? <a href="contact.html">Get in touch</a>.
+          </p>
+        </div>
+      </section>
     </main>
 
-    <footer>
-        <p>&copy; 2026 Victor Owino</p>
-        <a href="https://github.com/AudoWrld">GitHub</a>
-        <a href="mailto:owinovictor933@email.com">Email</a>
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <p>&copy; <span id="year">2026</span> Victor Owino</p>
+        <div class="footer-links">
+          <a href="https://github.com/AudoWrld" data-github-link>GitHub</a>
+          <a href="https://www.linkedin.com/in/victorowino">LinkedIn</a>
+          <a href="https://twitter.com/AudoWrld">X</a>
+          <a href="https://www.instagram.com/wrldaudo">Instagram</a>
+        </div>
+      </div>
     </footer>
 
     <script src="js/app.js"></script>
-</body>
+  </body>
 </html>
