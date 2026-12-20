@@ -1,3 +1,18 @@
+const GITHUB_API = "https://api.github.com";
+const BADGE_HOST = "https://github.githubassets.com/";
+const CACHE_MS = 10 * 60 * 1000;
+const DATA_FILE = "data/github.json";
+const CHART_COLOR = "2330e8";
+const DATA_IDS = [
+  "stat-repos",
+  "stat-followers",
+  "stat-starred",
+  "langs",
+  "project-list",
+  "chart",
+  "achievements-block",
+];
+
 document.addEventListener("click", (e) => {
   const link = e.target.closest("a");
   if (
@@ -25,5 +40,306 @@ async function go(url) {
   document.querySelector("#page-css").href =
     doc.querySelector("#page-css").href;
   document.querySelector("main").replaceWith(doc.querySelector("main"));
+  syncNav(doc);
   window.scrollTo(0, 0);
+  loadGitHubData();
 }
+
+function syncNav(doc) {
+  const links = document.querySelectorAll(".nav-links a");
+  const current = doc.querySelector(".nav-links [aria-current]");
+  links.forEach((a) => a.removeAttribute("aria-current"));
+  if (!current) return;
+  const match = Array.from(links).find(
+    (a) => a.getAttribute("href") === current.getAttribute("href"),
+  );
+  if (match) match.setAttribute("aria-current", "page");
+}
+
+function setStatus(message) {
+  const node = document.getElementById("status");
+  if (!node) return;
+  node.textContent = message;
+  node.hidden = !message;
+}
+
+function readCache(key) {
+  try {
+    const cached = JSON.parse(sessionStorage.getItem(key));
+    if (cached && Date.now() - cached.time < CACHE_MS) return cached.value;
+  } catch (e) {}
+  return null;
+}
+
+function writeCache(key, value) {
+  try {
+    sessionStorage.setItem(key, JSON.stringify({ time: Date.now(), value }));
+  } catch (e) {}
+}
+
+async function request(path) {
+  const key = "gh:" + path;
+  const cached = readCache(key);
+  if (cached) return cached;
+
+  const response = await fetch(GITHUB_API + path, {
+    headers: { Accept: "application/vnd.github+json" },
+  });
+  if (!response.ok) throw new Error("GitHub responded with " + response.status);
+
+  const value = {
+    data: await response.json(),
+    link: response.headers.get("Link"),
+  };
+  writeCache(key, value);
+  return value;
+}
+
+async function getProfile(user) {
+  const result = await request("/users/" + user);
+  return result.data;
+}
+
+async function getRepos(user, total) {
+  const pages = Math.max(1, Math.ceil(total / 100));
+  const repos = [];
+  for (let page = 1; page <= pages; page++) {
+    const result = await request(
+      "/users/" + user + "/repos?per_page=100&sort=pushed&page=" + page,
+    );
+    repos.push(...result.data);
+  }
+  return repos;
+}
+
+async function getStarredCount(user) {
+  try {
+    const result = await request("/users/" + user + "/starred?per_page=1");
+    const match =
+      result.link && result.link.match(/[?&]page=(\d+)>;\s*rel="last"/);
+    return match ? Number(match[1]) : result.data.length;
+  } catch (e) {
+    return null;
+  }
+}
+
+async function getExtras() {
+  const key = "extras:" + DATA_FILE;
+  const cached = readCache(key);
+  if (cached) return cached;
+
+  try {
+    const response = await fetch(DATA_FILE, { cache: "no-cache" });
+    if (!response.ok) return null;
+    const value = await response.json();
+    writeCache(key, value);
+    return value;
+  } catch (e) {
+    return null;
+  }
+}
+
+function formatNumber(value) {
+  return typeof value === "number" ? value.toLocaleString("en") : "-";
+}
+
+function setText(id, value) {
+  const node = document.getElementById(id);
+  if (node) node.textContent = value;
+}
+
+function joinList(items) {
+  if (items.length < 2) return items.join("");
+  return items.slice(0, -1).join(", ") + " and " + items[items.length - 1];
+}
+
+function plural(count, word) {
+  return count + " " + word + (count === 1 ? "" : "s");
+}
+
+function createNode(tag, text, attributes) {
+  const node = document.createElement(tag);
+  if (text) node.textContent = text;
+  if (attributes) {
+    Object.keys(attributes).forEach((name) =>
+      node.setAttribute(name, attributes[name]),
+    );
+  }
+  return node;
+}
+
+function renderStats(profile, starred) {
+  setText("stat-repos", formatNumber(profile.public_repos));
+  setText("stat-followers", formatNumber(profile.followers));
+  setText("stat-starred", formatNumber(starred));
+}
+
+function renderExtras(extras) {
+  if (!extras) return;
+
+  if (typeof extras.totalRepos === "number") {
+    setText("stat-repos", formatNumber(extras.totalRepos));
+  }
+
+  const block = document.getElementById("achievements-block");
+  const list = document.getElementById("badges");
+  if (!block || !list || !Array.isArray(extras.achievements)) return;
+
+  const badges = extras.achievements.filter(
+    (item) =>
+      item &&
+      typeof item.image === "string" &&
+      item.image.startsWith(BADGE_HOST),
+  );
+  if (!badges.length) return;
+
+  list.textContent = "";
+  badges.forEach((badge) => {
+    const item = createNode("li");
+    item.appendChild(
+      createNode("img", "", {
+        src: badge.image,
+        alt: "",
+        width: "64",
+        height: "64",
+        loading: "lazy",
+      }),
+    );
+    const label =
+      badge.count > 1 ? badge.name + " x" + badge.count : badge.name;
+    item.appendChild(createNode("span", label));
+    list.appendChild(item);
+  });
+  block.hidden = false;
+}
+
+function renderLanguages(repos) {
+  const node = document.getElementById("langs");
+  if (!node) return;
+
+  const counts = {};
+  repos.forEach((repo) => {
+    if (!repo.fork && repo.language) {
+      counts[repo.language] = (counts[repo.language] || 0) + 1;
+    }
+  });
+
+  const names = Object.keys(counts)
+    .sort((a, b) => counts[b] - counts[a] || a.localeCompare(b))
+    .slice(0, 6);
+
+  if (!names.length) return;
+  node.textContent = "Languages I work in: " + joinList(names) + ".";
+  node.hidden = false;
+}
+
+function renderChart(user) {
+  const container = document.getElementById("chart");
+  if (!container) return;
+  container.textContent = "";
+  container.appendChild(
+    createNode("img", "", {
+      src: "https://ghchart.rshah.org/" + CHART_COLOR + "/" + user,
+      alt: "GitHub contribution chart for " + user,
+      loading: "lazy",
+    }),
+  );
+}
+
+function projectMeta(repo) {
+  const parts = [];
+  if (repo.homepage) parts.push("Live site");
+  if (repo.language) parts.push(repo.language);
+  if (
+    repo.license &&
+    repo.license.spdx_id &&
+    repo.license.spdx_id !== "NOASSERTION"
+  ) {
+    parts.push(repo.license.spdx_id + " license");
+  }
+  if (repo.stargazers_count > 0)
+    parts.push(plural(repo.stargazers_count, "star"));
+  if (repo.forks_count > 0) parts.push(plural(repo.forks_count, "fork"));
+  return parts.join(", ");
+}
+
+function projectLink(repo) {
+  if (!repo.homepage) return repo.html_url;
+  return /^https?:\/\//i.test(repo.homepage)
+    ? repo.homepage
+    : "https://" + repo.homepage;
+}
+
+function renderProjects(repos) {
+  const list = document.getElementById("project-list");
+  if (!list) return;
+
+  const limit = Number(list.dataset.limit) || Infinity;
+
+  const projects = repos
+    .filter((repo) => !repo.fork && !repo.archived)
+    .sort(
+      (a, b) =>
+        b.stargazers_count - a.stargazers_count ||
+        b.forks_count - a.forks_count ||
+        new Date(b.pushed_at) - new Date(a.pushed_at),
+    )
+    .slice(0, limit);
+
+  list.textContent = "";
+
+  projects.forEach((repo) => {
+    const item = createNode("li");
+    const head = createNode("div", "", { class: "project-head" });
+    const title = createNode("h3");
+    title.appendChild(createNode("a", repo.name, { href: projectLink(repo) }));
+    head.appendChild(title);
+    head.appendChild(createNode("span", projectMeta(repo), { class: "meta" }));
+    item.appendChild(head);
+    if (repo.description) item.appendChild(createNode("p", repo.description));
+    list.appendChild(item);
+  });
+}
+
+function setProfileLinks(profile) {
+  document.querySelectorAll("[data-github-link]").forEach((anchor) => {
+    anchor.href = profile.html_url;
+  });
+}
+
+function setYear() {
+  setText("year", new Date().getFullYear());
+}
+
+async function loadGitHubData() {
+  const user = document.body.dataset.githubUser;
+  const needsData = DATA_IDS.some((id) => document.getElementById(id));
+  if (!user || !needsData) return;
+
+  renderChart(user);
+
+  const extrasPromise = getExtras();
+
+  try {
+    const profile = await getProfile(user);
+    const [repos, starred] = await Promise.all([
+      getRepos(user, profile.public_repos),
+      getStarredCount(user),
+    ]);
+
+    setProfileLinks(profile);
+    renderStats(profile, starred);
+    renderLanguages(repos);
+    renderProjects(repos);
+    setStatus("");
+  } catch (error) {
+    setStatus(
+      "Live GitHub data could not be loaded right now. Please try again later or visit my GitHub profile.",
+    );
+  }
+
+  extrasPromise.then(renderExtras);
+}
+
+setYear();
+loadGitHubData();

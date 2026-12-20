@@ -3,36 +3,136 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Victor Owino - Portfolio</title>
+    <title>Victor Owino - Web developer, designer and laptop repair</title>
+    <meta
+      name="description"
+      content="Victor Owino builds websites and web apps, installs software and repairs laptops in Nairobi, Kenya."
+    />
+    <meta name="theme-color" content="#2330e8" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&family=Newsreader:opsz,wght@6..72,400..600&display=swap"
+      rel="stylesheet"
+    />
     <link rel="stylesheet" href="css/index.css" id="page-css" />
   </head>
-  <body>
-    <nav>
-      <a href="index.html">Home</a>
-      <a href="about.html">About</a>
-      <a href="projects.html">Projects</a>
-      <a href="skills.html">Skills</a>
-      <a href="contact.html">Contact</a>
-    </nav>
+  <body data-github-user="AudoWrld">
+    <header class="site-header">
+      <nav class="site-nav" aria-label="Main">
+        <a class="wordmark" href="index.html">Victor Owino</a>
+        <div class="nav-links">
+          <a href="index.html" aria-current="page">Home</a>
+          <a href="about.html">About</a>
+          <a href="projects.html">Projects</a>
+          <a href="skills.html">Skills</a>
+          <a href="contact.html">Contact</a>
+        </div>
+      </nav>
+    </header>
 
     <main>
       <section id="hero">
-        <h1>Victor Owino</h1>
-        <p>Your role or one-line intro here.</p>
-        <a href="projects.html">View projects</a>
-        <a href="contact.html">Contact me</a>
+        <div class="wrap hero-grid">
+          <div class="hero-text">
+            <h1>Victor<br />Owino</h1>
+            <p class="lead">
+              Web developer and designer in Nairobi. I also install software and
+              repair laptops.
+            </p>
+            <p class="tagline">Always on my coding table.</p>
+            <div class="actions">
+              <a class="btn btn-primary" href="projects.html">View projects</a>
+              <a class="btn btn-ghost" href="contact.html">Contact me</a>
+            </div>
+          </div>
+          <div class="portrait-wrap">
+            <img class="portrait" src="assets/images/profile.jpg" alt="Portrait of Victor Owino" width="760" height="1260">
+          </div>
+        </div>
       </section>
 
-      <section id="featured">
-        <h2>Featured projects</h2>
-        <!-- project items go here -->
+      <section id="services" class="section">
+        <div class="wrap">
+          <h2>What I do</h2>
+          <div class="service">
+            <h3>Web development and design</h3>
+            <p>
+              Websites and web apps, from layout to working code. I build with
+              Python (Django and Flask), HTML, CSS and JavaScript, and make
+              mobile apps in Dart.
+            </p>
+          </div>
+          <div class="service">
+            <h3>Software installation</h3>
+            <p>
+              Operating systems, drivers, office tools and development setups,
+              installed and checked so they work the first time.
+            </p>
+          </div>
+          <div class="service">
+            <h3>Laptop repair</h3>
+            <p>
+              Diagnosis and fixes for laptops that run slowly, won't start or
+              need new parts.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="github" class="section band">
+        <div class="wrap">
+          <h2>On GitHub</h2>
+          <p id="status" role="status">Loading live data from GitHub...</p>
+          <dl class="stats">
+            <div>
+              <dt>Repositories</dt>
+              <dd id="stat-repos">-</dd>
+            </div>
+            <div>
+              <dt>Followers</dt>
+              <dd id="stat-followers">-</dd>
+            </div>
+            <div>
+              <dt>Repos starred</dt>
+              <dd id="stat-starred">-</dd>
+            </div>
+          </dl>
+          <p class="langs" id="langs" hidden></p>
+
+          <div id="achievements-block" hidden>
+            <h3 class="sub">Achievements</h3>
+            <ul class="badges" id="badges"></ul>
+          </div>
+
+          <div class="chart" id="chart"></div>
+          <p>
+            <a href="https://github.com/AudoWrld" data-github-link
+              >See my full profile on GitHub</a
+            >
+          </p>
+        </div>
+      </section>
+
+      <section id="featured" class="section">
+        <div class="wrap">
+          <h2>Featured projects</h2>
+          <ul class="project-list" id="project-list" data-limit="6"></ul>
+          <p><a href="projects.html">All projects</a></p>
+        </div>
       </section>
     </main>
 
-    <footer>
-      <p>&copy; 2026 Victor Owino</p>
-      <a href="https://github.com/AudoWrld">GitHub</a>
-      <a href="mailto:owinovictor933@email.com">Email</a>
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <p>&copy; <span id="year">2026</span> Victor Owino</p>
+        <div class="footer-links">
+          <a href="https://github.com/AudoWrld" data-github-link>GitHub</a>
+          <a href="https://www.linkedin.com/in/victorowino">LinkedIn</a>
+          <a href="https://twitter.com/AudoWrld">X</a>
+          <a href="https://www.instagram.com/wrldaudo">Instagram</a>
+        </div>
+      </div>
     </footer>
 
     <script src="js/app.js"></script>
