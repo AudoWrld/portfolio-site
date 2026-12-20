@@ -1,45 +1,122 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Skills - Victor Owino</title>
-    <link rel="stylesheet" href="css/skills.css" id="page-css">
-</head>
-<body>
-    <nav>
-        <a href="index.html">Home</a>
-        <a href="about.html">About</a>
-        <a href="projects.html">Projects</a>
-        <a href="skills.html">Skills</a>
-        <a href="contact.html">Contact</a>
-    </nav>
+    <meta name="description" content="Languages, tools and services offered by Victor Owino: web development, mobile apps, software installation and laptop repair." />
+    <meta name="theme-color" content="#2330e8" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&family=Newsreader:opsz,wght@6..72,400..600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/skills.css" id="page-css" />
+  </head>
+  <body data-github-user="AudoWrld">
+    <header class="site-header">
+      <nav class="site-nav" aria-label="Main">
+        <a class="wordmark" href="index.html">Victor Owino</a>
+        <div class="nav-links">
+          <a href="index.html">Home</a>
+          <a href="about.html">About</a>
+          <a href="projects.html">Projects</a>
+          <a href="skills.html" aria-current="page">Skills</a>
+          <a href="contact.html">Contact</a>
+        </div>
+      </nav>
+    </header>
 
     <main>
-        <section id="skills">
-            <h1>Skills</h1>
+      <section class="page-head">
+        <div class="wrap">
+          <h1 class="page-title">Skills</h1>
+          <p class="page-intro">
+            The languages and tools I build with, and the services I offer.
+          </p>
+        </div>
+      </section>
 
-            <h2>Languages</h2>
-            <ul>
-                <li>Python</li>
+      <section class="section">
+        <div class="wrap">
+          <h2>Languages on GitHub</h2>
+          <p id="status" role="status">Loading languages from GitHub...</p>
+          <p class="langs" id="langs" hidden></p>
+        </div>
+      </section>
+
+      <section class="section band">
+        <div class="wrap">
+          <h2>What I use</h2>
+          <div class="skill-groups">
+            <div class="skill-group">
+              <h3>Web development</h3>
+              <ul class="skill-tags">
+                <li>HTML</li>
+                <li>CSS</li>
                 <li>JavaScript</li>
-                <li>HTML &amp; CSS</li>
-            </ul>
-
-            <h2>Frameworks and tools</h2>
-            <ul>
+                <li>Python</li>
                 <li>Django</li>
-                <li>Git &amp; GitHub</li>
-            </ul>
-        </section>
+                <li>Flask</li>
+              </ul>
+            </div>
+            <div class="skill-group">
+              <h3>Mobile apps</h3>
+              <ul class="skill-tags">
+                <li>Dart</li>
+              </ul>
+            </div>
+            <div class="skill-group">
+              <h3>Other languages</h3>
+              <ul class="skill-tags">
+                <li>C++</li>
+              </ul>
+            </div>
+            <div class="skill-group">
+              <h3>Tools</h3>
+              <ul class="skill-tags">
+                <li>Git</li>
+                <li>GitHub</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="wrap">
+          <h2>Services</h2>
+          <div class="service">
+            <h3>Software installation</h3>
+            <p>
+              Operating systems, drivers, office tools and development setups,
+              installed and checked so they work the first time.
+            </p>
+          </div>
+          <div class="service">
+            <h3>Laptop repair</h3>
+            <p>
+              Diagnosis and fixes for laptops that run slowly, will not start
+              or need new parts.
+            </p>
+          </div>
+        </div>
+      </section>
     </main>
 
-    <footer>
-        <p>&copy; 2026 Victor Owino</p>
-        <a href="https://github.com/AudoWrld">GitHub</a>
-        <a href="mailto:owinovictor933@email.com">Email</a>
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <p>&copy; <span id="year">2026</span> Victor Owino</p>
+        <div class="footer-links">
+          <a href="https://github.com/AudoWrld" data-github-link>GitHub</a>
+          <a href="https://www.linkedin.com/in/victorowino">LinkedIn</a>
+          <a href="https://twitter.com/AudoWrld">X</a>
+          <a href="https://www.instagram.com/wrldaudo">Instagram</a>
+        </div>
+      </div>
     </footer>
 
     <script src="js/app.js"></script>
-</body>
+  </body>
 </html>
