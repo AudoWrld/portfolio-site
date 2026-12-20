@@ -341,5 +341,63 @@ async function loadGitHubData() {
   extrasPromise.then(renderExtras);
 }
 
+document.addEventListener("submit", async (e) => {
+  const form = e.target.closest("form[data-contact-form]");
+  if (!form) return;
+  e.preventDefault();
+
+  const status = form.querySelector(".form-status");
+  const button = form.querySelector('button[type="submit"]');
+  const data = Object.fromEntries(new FormData(form));
+
+  function show(state, message) {
+    status.dataset.state = state;
+    status.textContent = message;
+  }
+
+  if (!data.access_key || data.access_key.includes("YOUR_ACCESS_KEY")) {
+    show(
+      "error",
+      "The contact form is not set up yet. Please message me on one of the links above.",
+    );
+    return;
+  }
+
+  button.disabled = true;
+  show("pending", "Sending...");
+
+  try {
+    const response = await fetch(form.action, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Accept: "application/json",
+      },
+      body: JSON.stringify(data),
+    });
+    const result = await response.json();
+
+    if (response.ok && result.success) {
+      form.reset();
+      show(
+        "success",
+        "Thank you. Your message was sent and I will reply soon.",
+      );
+    } else {
+      show(
+        "error",
+        "Your message could not be sent. Please try again or message me on one of the links above.",
+      );
+    }
+  } catch (error) {
+    show(
+      "error",
+      "Your message could not be sent. Please try again or message me on one of the links above.",
+    );
+  } finally {
+    button.disabled = false;
+  }
+});
+
 setYear();
 loadGitHubData();
