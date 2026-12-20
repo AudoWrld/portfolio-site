@@ -1,53 +1,192 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Contact - Victor Owino</title>
-    <link rel="stylesheet" href="css/contact.css" id="page-css">
-</head>
-<body>
-    <nav>
-        <a href="index.html">Home</a>
-        <a href="about.html">About</a>
-        <a href="projects.html">Projects</a>
-        <a href="skills.html">Skills</a>
-        <a href="contact.html">Contact</a>
-    </nav>
+    <meta name="description" content="Contact Victor Owino for websites, web apps, software installation and laptop repair in Nairobi, Kenya." />
+    <meta name="theme-color" content="#2330e8" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&family=Newsreader:opsz,wght@6..72,400..600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/contact.css" id="page-css" />
+  </head>
+  <body data-github-user="AudoWrld">
+    <header class="site-header">
+      <nav class="site-nav" aria-label="Main">
+        <a class="wordmark" href="index.html">Victor Owino</a>
+        <div class="nav-links">
+          <a href="index.html">Home</a>
+          <a href="about.html">About</a>
+          <a href="projects.html">Projects</a>
+          <a href="skills.html">Skills</a>
+          <a href="contact.html" aria-current="page">Contact</a>
+        </div>
+      </nav>
+    </header>
 
     <main>
-        <section id="contact">
-            <h1>Contact</h1>
-            <p>The best way to reach me is by email.</p>
+      <section class="page-head">
+        <div class="wrap">
+          <h1 class="page-title">Contact</h1>
+          <p class="page-intro">
+            Tell me what you need built, set up or fixed. Message me on any of
+            these and I will reply as soon as I can.
+          </p>
+        </div>
+      </section>
 
-            <ul>
-                <li><a href="mailto:you@email.com">you@email.com</a></li>
-                <li><a href="https://github.com/your-username">GitHub</a></li>
-                <li><a href="https://www.linkedin.com/in/your-username">LinkedIn</a></li>
-            </ul>
+      <section class="section">
+        <div class="wrap">
+          <ul class="contact-list">
+            <li>
+              <a href="https://github.com/AudoWrld" data-github-link>
+                <span class="contact-label">GitHub</span>
+                <span class="contact-handle">AudoWrld</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://www.linkedin.com/in/victorowino">
+                <span class="contact-label">LinkedIn</span>
+                <span class="contact-handle">victorowino</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://twitter.com/AudoWrld">
+                <span class="contact-label">X</span>
+                <span class="contact-handle">@AudoWrld</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://www.instagram.com/wrldaudo">
+                <span class="contact-label">Instagram</span>
+                <span class="contact-handle">@wrldaudo</span>
+              </a>
+            </li>
+          </ul>
 
-            <!-- Optional: replace YOUR_FORM_ID with an ID from formspree.io -->
-            <form action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
-                <label for="name">Name</label>
-                <input type="text" id="name" name="name" required>
+          <div class="contact-layout">
+            <div class="contact-main">
+              <h2>Send a message</h2>
+              <form
+                class="contact-form"
+                data-contact-form
+                action="https://api.web3forms.com/submit"
+                method="POST"
+              >
+                <input type="hidden" name="access_key" value="YOUR_ACCESS_KEY" />
+                <input
+                  type="hidden"
+                  name="subject"
+                  value="New message from my portfolio"
+                />
+                <input type="hidden" name="from_name" value="Portfolio contact form" />
+                <input
+                  type="checkbox"
+                  name="botcheck"
+                  class="form-trap"
+                  tabindex="-1"
+                  autocomplete="off"
+                />
 
-                <label for="email">Email</label>
-                <input type="email" id="email" name="email" required>
+                <div class="form-row">
+                  <label for="contact-name">Your name</label>
+                  <input
+                    id="contact-name"
+                    name="name"
+                    type="text"
+                    autocomplete="name"
+                    required
+                  />
+                </div>
 
-                <label for="message">Message</label>
-                <textarea id="message" name="message" rows="5" required></textarea>
+                <div class="form-row">
+                  <label for="contact-email">Your email</label>
+                  <input
+                    id="contact-email"
+                    name="email"
+                    type="email"
+                    autocomplete="email"
+                    required
+                  />
+                </div>
 
-                <button type="submit">Send message</button>
-            </form>
-        </section>
+                <div class="form-row">
+                  <label for="contact-service">What do you need?</label>
+                  <select id="contact-service" name="service">
+                    <option>Website or web app</option>
+                    <option>Software installation</option>
+                    <option>Laptop repair</option>
+                    <option>Something else</option>
+                  </select>
+                </div>
+
+                <div class="form-row">
+                  <label for="contact-message">Message</label>
+                  <textarea
+                    id="contact-message"
+                    name="message"
+                    rows="6"
+                    required
+                  ></textarea>
+                </div>
+
+                <button class="btn btn-primary" type="submit">Send message</button>
+                <p class="form-status" role="status"></p>
+              </form>
+            </div>
+
+            <aside class="contact-aside" aria-label="Before you write">
+              <div>
+              <h2>What to include</h2>
+              <ul class="contact-notes">
+                <li>What you need: a website or app, software installation, or a laptop repair.</li>
+                <li>For a laptop, the make and model and what it is doing wrong.</li>
+                <li>For a website or app, what it should do and when you need it.</li>
+              </ul>
+              </div>
+              <div>
+                <h2>What I can help with</h2>
+                <ul class="contact-services">
+                  <li>
+                    <strong>Websites and web apps</strong>
+                    <span>Layout, design and working code.</span>
+                  </li>
+                  <li>
+                    <strong>Software installation</strong>
+                    <span>Operating systems, drivers, office tools and development setups.</span>
+                  </li>
+                  <li>
+                    <strong>Laptop repair</strong>
+                    <span>Slow laptops, laptops that will not start and new parts.</span>
+                  </li>
+                </ul>
+              </div>
+              <div>
+                <h2>Where I work</h2>
+                <p>Nairobi, Kenya.</p>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
     </main>
 
-    <footer>
-        <p>&copy; 2026 Victor Owino</p>
-        <a href="https://github.com/AudoWrld">GitHub</a>
-        <a href="mailto:owinovictor933@email.com">Email</a>
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <p>&copy; <span id="year">2026</span> Victor Owino</p>
+        <div class="footer-links">
+          <a href="https://github.com/AudoWrld" data-github-link>GitHub</a>
+          <a href="https://www.linkedin.com/in/victorowino">LinkedIn</a>
+          <a href="https://twitter.com/AudoWrld">X</a>
+          <a href="https://www.instagram.com/wrldaudo">Instagram</a>
+        </div>
+      </div>
     </footer>
 
     <script src="js/app.js"></script>
-</body>
+  </body>
 </html>
