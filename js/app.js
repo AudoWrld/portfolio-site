@@ -1,3 +1,4 @@
+const GITHUB_USER = "AudoWrld";
 const GITHUB_API = "https://api.github.com";
 const BADGE_HOST = "https://github.githubassets.com/";
 const CACHE_MS = 10 * 60 * 1000;
@@ -13,7 +14,19 @@ const DATA_IDS = [
   "achievements-block",
 ];
 
+let navId = 0;
+let currentPath = location.pathname;
+
 document.addEventListener("click", (e) => {
+  if (
+    e.defaultPrevented ||
+    e.button !== 0 ||
+    e.metaKey ||
+    e.ctrlKey ||
+    e.shiftKey ||
+    e.altKey
+  )
+    return;
   const link = e.target.closest("a");
   if (
     !link ||
@@ -22,27 +35,62 @@ document.addEventListener("click", (e) => {
     link.hasAttribute("download")
   )
     return;
-  if (link.pathname === location.pathname && link.hash) return;
+  if (link.pathname === location.pathname) return;
   e.preventDefault();
-  go(link.href).then(() => history.pushState({}, "", link.href));
+  go(link.href, true);
 });
 
-window.addEventListener("popstate", () => go(location.href));
+window.addEventListener("popstate", () => go(location.href, false));
 
-async function go(url) {
-  const res = await fetch(url);
-  if (!res.ok) {
+function loadCss(after, href) {
+  return new Promise((resolve) => {
+    const link = document.createElement("link");
+    link.rel = "stylesheet";
+    link.href = href;
+    link.onload = () => resolve(link);
+    link.onerror = () => {
+      link.remove();
+      resolve(null);
+    };
+    after.after(link);
+  });
+}
+
+async function go(url, push) {
+  if (!push && location.pathname === currentPath) return;
+  const id = ++navId;
+  try {
+    const res = await fetch(url);
+    if (!res.ok) throw new Error(res.status);
+    const doc = new DOMParser().parseFromString(await res.text(), "text/html");
+    const newMain = doc.querySelector("main");
+    const newCss = doc.querySelector("#page-css");
+    if (!newMain || !newCss) throw new Error("not a page");
+
+    const oldCss = document.querySelector("#page-css");
+    let nextCss = null;
+    if (oldCss.href !== newCss.href) {
+      nextCss = await loadCss(oldCss, newCss.href);
+    }
+    if (id !== navId) {
+      if (nextCss) nextCss.remove();
+      return;
+    }
+
+    document.title = doc.title;
+    document.querySelector("main").replaceWith(newMain);
+    if (nextCss) {
+      oldCss.remove();
+      nextCss.id = "page-css";
+    }
+    if (push) history.pushState({}, "", url);
+    currentPath = location.pathname;
+    syncNav(doc);
+    window.scrollTo(0, 0);
+    loadGitHubData();
+  } catch (err) {
     location.href = url;
-    return;
   }
-  const doc = new DOMParser().parseFromString(await res.text(), "text/html");
-  document.title = doc.title;
-  document.querySelector("#page-css").href =
-    doc.querySelector("#page-css").href;
-  document.querySelector("main").replaceWith(doc.querySelector("main"));
-  syncNav(doc);
-  window.scrollTo(0, 0);
-  loadGitHubData();
 }
 
 function syncNav(doc) {
@@ -312,7 +360,7 @@ function setYear() {
 }
 
 async function loadGitHubData() {
-  const user = document.body.dataset.githubUser;
+  const user = GITHUB_USER;
   const needsData = DATA_IDS.some((id) => document.getElementById(id));
   if (!user || !needsData) return;
 
@@ -398,6 +446,32 @@ document.addEventListener("submit", async (e) => {
     button.disabled = false;
   }
 });
+
+const warmed = new Set();
+
+function warm(e) {
+  const a = e.target.closest && e.target.closest("a");
+  if (
+    !a ||
+    a.origin !== location.origin ||
+    a.pathname === location.pathname ||
+    warmed.has(a.href)
+  )
+    return;
+  warmed.add(a.href);
+  fetch(a.href)
+    .then((r) => r.text())
+    .then((html) => {
+      const css = new DOMParser()
+        .parseFromString(html, "text/html")
+        .querySelector("#page-css");
+      if (css) fetch(css.href);
+    })
+    .catch(() => {});
+}
+
+document.addEventListener("mouseover", warm);
+document.addEventListener("touchstart", warm, { passive: true });
 
 setYear();
 loadGitHubData();
