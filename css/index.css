@@ -443,3 +443,35 @@ h3 {
         scroll-behavior: auto;
     }
 }
+
+.steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+    gap: 2rem 1.75rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: step;
+}
+
+.steps li {
+    counter-increment: step;
+    padding-top: 1rem;
+    border-top: 2px solid var(--ink);
+}
+
+.steps li::before {
+    content: counter(step);
+    display: block;
+    margin-bottom: 0.5rem;
+    font-family: var(--font-display);
+    font-size: 2.5rem;
+    font-weight: 900;
+    font-stretch: 125%;
+    line-height: 1;
+    color: var(--blue);
+}
+
+.steps p {
+    margin: 0.5rem 0 0;
+}

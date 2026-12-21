@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://audowrld.github.io/portfolio-site/sitemap.xml

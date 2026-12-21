@@ -318,23 +318,101 @@ function projectLink(repo) {
     : "https://" + repo.homepage;
 }
 
-function renderProjects(repos) {
+let projectRepos = [];
+
+function hasTopic(repo, names) {
+  return (repo.topics || []).some((topic) => names.indexOf(topic) !== -1);
+}
+
+function matchesFilter(repo, filter) {
+  const text = (repo.name + " " + (repo.description || "")).toLowerCase();
+  if (filter === "web") {
+    return (
+      ["HTML", "CSS", "JavaScript", "TypeScript"].indexOf(repo.language) !==
+        -1 || hasTopic(repo, ["web", "website", "django", "flask", "frontend"])
+    );
+  }
+  if (filter === "mobile") {
+    return (
+      repo.language === "Dart" ||
+      hasTopic(repo, ["mobile", "flutter", "android", "ios"])
+    );
+  }
+  if (filter === "python") return repo.language === "Python";
+  if (filter === "javascript") return repo.language === "JavaScript";
+  if (filter === "security") {
+    return (
+      hasTopic(repo, [
+        "security",
+        "cybersecurity",
+        "encryption",
+        "cryptography",
+        "infosec",
+      ]) || /cybersec|secur|crypt|pgp|inject|custody|forensic|cipher/.test(text)
+    );
+  }
+  return true;
+}
+
+function matchesQuery(repo, query) {
+  if (!query) return true;
+  const haystack = [
+    repo.name,
+    repo.description || "",
+    repo.language || "",
+    (repo.topics || []).join(" "),
+  ]
+    .join(" ")
+    .toLowerCase();
+  return haystack.indexOf(query) !== -1;
+}
+
+function projectState() {
+  const search = document.getElementById("project-search");
+  const sort = document.getElementById("project-sort");
+  const active = document.querySelector("[data-filter][aria-pressed='true']");
+  return {
+    query: search ? search.value.trim().toLowerCase() : "",
+    sort: sort ? sort.value : "stars",
+    filter: active ? active.dataset.filter : "all",
+  };
+}
+
+function compareProjects(a, b, mode) {
+  const recent = new Date(b.pushed_at) - new Date(a.pushed_at);
+  if (mode === "recent") return recent;
+  return (
+    b.stargazers_count - a.stargazers_count ||
+    b.forks_count - a.forks_count ||
+    recent
+  );
+}
+
+function drawProjects() {
   const list = document.getElementById("project-list");
   if (!list) return;
 
-  const limit = Number(list.dataset.limit) || Infinity;
+  const controls = document.getElementById("project-controls");
+  if (controls) controls.hidden = false;
 
-  const projects = repos
+  const limit = Number(list.dataset.limit) || Infinity;
+  const state = projectState();
+
+  const projects = projectRepos
     .filter((repo) => !repo.fork && !repo.archived)
-    .sort(
-      (a, b) =>
-        b.stargazers_count - a.stargazers_count ||
-        b.forks_count - a.forks_count ||
-        new Date(b.pushed_at) - new Date(a.pushed_at),
-    )
+    .filter((repo) => matchesFilter(repo, state.filter))
+    .filter((repo) => matchesQuery(repo, state.query))
+    .sort((a, b) => compareProjects(a, b, state.sort))
     .slice(0, limit);
 
   list.textContent = "";
+
+  if (!projects.length) {
+    list.appendChild(
+      createNode("li", "No projects match your search.", { class: "empty" }),
+    );
+    return;
+  }
 
   projects.forEach((repo) => {
     const item = createNode("li");
@@ -348,6 +426,30 @@ function renderProjects(repos) {
     list.appendChild(item);
   });
 }
+
+function renderProjects(repos) {
+  projectRepos = repos;
+  drawProjects();
+}
+
+document.addEventListener("input", (e) => {
+  if (e.target.id === "project-search") drawProjects();
+});
+
+document.addEventListener("change", (e) => {
+  if (e.target.id === "project-sort") drawProjects();
+});
+
+document.addEventListener("click", (e) => {
+  const chip = e.target.closest("[data-filter]");
+  if (!chip) return;
+  document
+    .querySelectorAll("[data-filter]")
+    .forEach((button) =>
+      button.setAttribute("aria-pressed", String(button === chip)),
+    );
+  drawProjects();
+});
 
 function setProfileLinks(profile) {
   document.querySelectorAll("[data-github-link]").forEach((anchor) => {

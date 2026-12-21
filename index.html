@@ -7,10 +7,22 @@
     <link rel="icon" href="assets/favicon.ico" sizes="any" />
     <link rel="icon" type="image/png" href="assets/favicon-32.png" />
     <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
-    <meta
-      name="description"
-      content="Victor Owino builds websites and web apps, installs software and repairs laptops in Nairobi, Kenya."
-    />
+    <meta name="description" content="DESCRIPTION">
+    <link rel="canonical" href="https://audowrld.github.io/portfolio-site/PAGE.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Victor Owino">
+    <meta property="og:title" content="TITLE">
+    <meta property="og:description" content="DESCRIPTION">
+    <meta property="og:url" content="https://audowrld.github.io/portfolio-site/PAGE.html">
+    <meta property="og:image" content="https://audowrld.github.io/portfolio-site/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Victor Owino, web developer and designer in Nairobi">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:creator" content="@AudoWrld">
+    <meta name="twitter:title" content="TITLE">
+    <meta name="twitter:description" content="DESCRIPTION">
+    <meta name="twitter:image" content="https://audowrld.github.io/portfolio-site/og-image.jpg">
     <meta name="theme-color" content="#2330e8" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -19,6 +31,38 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="css/index.css" id="page-css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "name": "Victor Owino",
+            "url": "https://audowrld.github.io/portfolio-site/"
+          },
+          {
+            "@type": "Person",
+            "name": "Victor Owino",
+            "url": "https://audowrld.github.io/portfolio-site/",
+            "image": "https://audowrld.github.io/portfolio-site/og-image.jpg",
+            "jobTitle": "Web developer and designer",
+            "description": "Web developer and designer in Nairobi who also installs software and repairs laptops.",
+            "address": {
+              "@type": "PostalAddress",
+              "addressLocality": "Nairobi",
+              "addressCountry": "KE"
+            },
+            "knowsAbout": ["Web development", "Web design", "Python", "Django", "Flask", "JavaScript", "Dart", "Software installation", "Laptop repair"],
+            "sameAs": [
+              "https://github.com/AudoWrld",
+              "https://www.linkedin.com/in/victorowino",
+              "https://twitter.com/AudoWrld",
+              "https://www.instagram.com/wrldaudo"
+            ]
+          }
+        ]
+      }
+    </script>
   </head>
   <body data-github-user="AudoWrld">
     <header class="site-header">
@@ -81,6 +125,34 @@
             </p>
           </div>
         </div>
+      </section>
+
+      <section id="process" class="section">
+          <div class="wrap">
+              <h2>How I work</h2>
+              <ol class="steps">
+                  <li>
+                      <h3>Discovery</h3>
+                      <p>We talk through what you need, who it is for and what a good result looks like.</p>
+                  </li>
+                  <li>
+                      <h3>Proposal</h3>
+                      <p>You get a clear scope, timeline and price before any work starts.</p>
+                  </li>
+                  <li>
+                      <h3>Design and build</h3>
+                      <p>I design the layout, then build it and share progress as it comes together.</p>
+                  </li>
+                  <li>
+                      <h3>Testing</h3>
+                      <p>I check it on phones, tablets and laptops, and fix what breaks.</p>
+                  </li>
+                  <li>
+                      <h3>Delivery and support</h3>
+                      <p>I launch it, hand over what you need, and stay available for fixes and questions.</p>
+                  </li>
+              </ol>
+          </div>
       </section>
 
       <section id="github" class="section band">

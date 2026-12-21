@@ -4,7 +4,22 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Projects - Victor Owino</title>
-    <meta name="description" content="Projects by Victor Owino, loaded live from GitHub." />
+    <meta name="description" content="Web apps, Python projects and security experiments by Victor Owino. Search and filter by type, language and popularity.">
+    <link rel="canonical" href="https://audowrld.github.io/portfolio-site/projects.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Victor Owino">
+    <meta property="og:title" content="Projects - Victor Owino">
+    <meta property="og:description" content="Web apps, Python projects and security experiments by Victor Owino. Search and filter by type, language and popularity.">
+    <meta property="og:url" content="https://audowrld.github.io/portfolio-site/projects.html">
+    <meta property="og:image" content="https://audowrld.github.io/portfolio-site/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Victor Owino, web developer and designer in Nairobi">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:creator" content="@AudoWrld">
+    <meta name="twitter:title" content="Projects - Victor Owino">
+    <meta name="twitter:description" content="Web apps, Python projects and security experiments by Victor Owino. Search and filter by type, language and popularity.">
+    <meta name="twitter:image" content="https://audowrld.github.io/portfolio-site/og-image.jpg">
     <meta name="theme-color" content="#2330e8" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -17,7 +32,7 @@
     />
     <link rel="stylesheet" href="css/projects.css" id="page-css" />
   </head>
-  <body data-github-user="AudoWrld">
+  <body>
     <header class="site-header">
       <nav class="site-nav" aria-label="Main">
         <a class="wordmark" href="index.html">Victor Owino</a>
@@ -36,14 +51,36 @@
         <div class="wrap">
           <h1 class="page-title">Projects</h1>
           <p class="page-intro">
-            Everything below is loaded live from my GitHub account, with the
-            most starred and most recently updated projects first.
+            Everything below is loaded live from my GitHub account. Search,
+            filter by type or language, and sort by stars or latest update.
           </p>
         </div>
       </section>
 
       <section class="section">
         <div class="wrap">
+          <div class="project-controls" id="project-controls" hidden>
+            <div class="control">
+              <label for="project-search">Search projects</label>
+              <input type="search" id="project-search" placeholder="Name, language or topic" autocomplete="off" />
+            </div>
+            <div class="control">
+              <label for="project-sort">Sort by</label>
+              <select id="project-sort">
+                <option value="stars">Most starred</option>
+                <option value="recent">Most recent</option>
+              </select>
+            </div>
+            <div class="chips" role="group" aria-label="Filter by type">
+              <button type="button" class="chip" data-filter="all" aria-pressed="true">All</button>
+              <button type="button" class="chip" data-filter="web" aria-pressed="false">Web</button>
+              <button type="button" class="chip" data-filter="mobile" aria-pressed="false">Mobile</button>
+              <button type="button" class="chip" data-filter="python" aria-pressed="false">Python</button>
+              <button type="button" class="chip" data-filter="javascript" aria-pressed="false">JavaScript</button>
+              <button type="button" class="chip" data-filter="security" aria-pressed="false">Security</button>
+            </div>
+          </div>
+
           <p id="status" role="status">Loading projects from GitHub...</p>
           <ul class="project-list" id="project-list"></ul>
           <p class="projects-more">
