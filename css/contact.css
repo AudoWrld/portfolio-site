@@ -1,5 +1,9 @@
 @import url("index.css");
 
+[hidden] {
+    display: none !important;
+}
+
 .page-head {
     padding: clamp(3rem, 8vw, 6rem) 0 1rem;
 }
@@ -19,86 +23,97 @@
     font-size: 1.2rem;
 }
 
+.contact-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.25rem;
+}
+
 .contact-list {
     display: grid;
-    gap: 1rem;
-    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
-    margin: 0 0 3rem;
+    grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+    gap: 0 1.5rem;
+    margin: 0 0 3.5rem;
     padding: 0;
     list-style: none;
 }
 
 .contact-list a {
     display: block;
-    padding: 1.25rem;
-    border: 1px solid rgba(128, 128, 128, 0.35);
-    border-radius: 12px;
-    color: inherit;
+    padding: 1.1rem 0;
+    border-top: 2px solid var(--ink);
+    color: var(--ink);
     text-decoration: none;
-    transition: border-color 0.15s ease;
 }
 
-.contact-list a:hover,
-.contact-list a:focus-visible {
-    border-color: #2330e8;
+.contact-list a:hover .contact-handle,
+.contact-list a:focus-visible .contact-handle {
+    color: var(--blue);
 }
 
 .contact-label {
     display: block;
-    font-size: 0.8rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    opacity: 0.7;
+    color: var(--muted);
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 0.95rem;
 }
 
 .contact-handle {
     display: block;
-    margin-top: 0.25rem;
-    font-size: 1.1rem;
-    font-weight: 600;
+    margin-top: 0.15rem;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.2rem;
     word-break: break-word;
 }
 
-.contact-notes {
-    max-width: 38rem;
-    margin: 0;
-    padding-left: 1.2rem;
+.contact-layout {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 3rem;
+    align-items: start;
 }
 
-.contact-notes li {
-    margin-bottom: 0.5rem;
+@media (min-width: 900px) {
+    .contact-layout {
+        grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+        gap: 4rem;
+    }
+}
+
+.contact-main h2,
+.contact-aside h2 {
+    margin: 0 0 0.75rem;
+    font-size: 1.35rem;
 }
 
 .contact-form {
     display: grid;
     gap: 1.25rem;
-    max-width: none;
     margin: 0;
 }
 
 .contact-form label {
     display: block;
     margin-bottom: 0.4rem;
-    font-weight: 600;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 0.95rem;
 }
 
 .contact-form input[type="text"],
 .contact-form input[type="email"],
 .contact-form select,
 .contact-form textarea {
-    box-sizing: border-box;
     width: 100%;
-    padding: 0.75rem 1rem;
-    border: 1px solid rgba(128, 128, 128, 0.5);
-    border-radius: 8px;
-    background: transparent;
-    color: inherit;
+    padding: 0.75rem 0.9rem;
+    border: 2px solid var(--ink);
+    border-radius: 2px;
+    background: var(--white);
+    color: var(--ink);
     font: inherit;
-}
-
-.contact-form select option {
-    background: #fff;
-    color: #111;
 }
 
 .contact-form textarea {
@@ -108,23 +123,12 @@
 .contact-form input:focus-visible,
 .contact-form select:focus-visible,
 .contact-form textarea:focus-visible {
-    outline: 2px solid #2330e8;
+    outline: 3px solid var(--blue);
     outline-offset: 2px;
 }
 
 .contact-form .btn {
     justify-self: start;
-    cursor: pointer;
-}
-
-.contact-form .btn:hover,
-.contact-form .btn:focus-visible {
-    transform: none;
-}
-
-.contact-form .btn:disabled {
-    cursor: not-allowed;
-    opacity: 0.6;
 }
 
 .form-trap {
@@ -134,6 +138,7 @@
 .form-status {
     min-height: 1.5em;
     margin: 0;
+    font-weight: 500;
 }
 
 .form-status[data-state="success"] {
@@ -144,31 +149,11 @@
     color: #b42318;
 }
 
-.contact-layout {
-    display: grid;
-    gap: 3rem;
-    grid-template-columns: 1fr;
-    align-items: start;
-}
-
-@media (min-width: 900px) {
-    .contact-layout {
-        grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
-    }
-}
-
-.contact-main h2,
-.contact-aside h2 {
-    margin: 0 0 0.75rem;
-    font-size: 1.1rem;
-}
-
 .contact-aside {
     display: grid;
     gap: 2rem;
-    padding: 1.5rem;
-    border: 1px solid rgba(128, 128, 128, 0.35);
-    border-radius: 12px;
+    padding-top: 1.5rem;
+    border-top: 2px solid var(--ink);
 }
 
 .contact-aside p {
@@ -176,7 +161,12 @@
 }
 
 .contact-notes {
-    max-width: none;
+    margin: 0;
+    padding-left: 1.2rem;
+}
+
+.contact-notes li {
+    margin-bottom: 0.5rem;
 }
 
 .contact-services {
@@ -189,8 +179,10 @@
 
 .contact-services strong {
     display: block;
+    font-family: var(--font-display);
+    font-weight: 700;
 }
 
 .contact-services span {
-    opacity: 0.85;
+    color: var(--muted);
 }
